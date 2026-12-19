@@ -4,4 +4,5 @@ numpy==1.26.4
 dvc==3.32.0
 mlflow
 matplotlib
-seabornpathspec<1.0
+seaborn
+pathspec<1.0
