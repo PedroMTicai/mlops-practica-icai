@@ -1,0 +1,43 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: echo "Verificando que los datos existen..."
+    deps:
+    - path: data/iris_dataset.csv
+      hash: md5
+      md5: 4d301abed5efe50eccda350cde38e0eb
+      size: 2777
+  train:
+    cmd: python train.py --n_estimators 200
+    deps:
+    - path: data/iris_dataset.csv
+      hash: md5
+      md5: 4d301abed5efe50eccda350cde38e0eb
+      size: 2777
+    - path: requirements.txt
+      hash: md5
+      md5: 3d597a1498dc28cd4ce9d06318165453
+      size: 85
+    - path: train.py
+      hash: md5
+      md5: 5a601ee24fb6fe0fdd3f1aafe74d1da3
+      size: 2429
+    params:
+      params.yaml:
+        train.n_estimators: 200
+    outs:
+    - path: confusion_matrix.png
+      hash: md5
+      md5: 22bf211e5f7cfaed3b3c4a6c867e9757
+      size: 22339
+      isexec: true
+    - path: mlflow_metrics.json
+      hash: md5
+      md5: 9a0379eaa11dd7b9e9995a62a5f21656
+      size: 17
+      isexec: true
+    - path: model.pkl
+      hash: md5
+      md5: f4048b05eb4ba47ab0ed148ba12b1a15
+      size: 370049
+      isexec: true
