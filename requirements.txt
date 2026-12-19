@@ -9,3 +9,4 @@ pathspec<1.0
 Flask
 streamlit
 requests
+setuptools>=78.1.1
