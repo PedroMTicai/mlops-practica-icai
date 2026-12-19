@@ -10,3 +10,4 @@ Flask
 streamlit
 requests
 setuptools>=78.1.1
+prometheus-client
